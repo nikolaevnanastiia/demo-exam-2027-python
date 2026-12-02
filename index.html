@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Пользователи</title>
+<h1>Пользователи</h1>
+<button id="load">Получить пользователей</button>
+<pre id="output"></pre>
+
+<script>
+  const output = document.querySelector('#output')
+
+  document.querySelector('#load').onclick = async () => {
+    try {
+      const response = await fetch('/users')
+      if (!response.ok) throw new Error('Не удалось получить пользователей')
+
+      const users = await response.json()
+      output.textContent = JSON.stringify(users, null, 2)
+    } catch (error) {
+      output.textContent = error.message
+    }
+  }
+</script>
+</html>
